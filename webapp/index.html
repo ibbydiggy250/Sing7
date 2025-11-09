@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ASL Hand Tracking</title>
+  <title>Volume & Pitch Editor - Hand Control</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -12,7 +12,49 @@
     <div id="video-container">
       <video id="webcam" autoplay playsinline muted></video>
       <canvas id="canvas"></canvas>
+      
+      <!-- Left Slider - Pitch Control -->
+      <div class="slider-container left">
+        <div class="slider-label">PITCH</div>
+        <div class="slider-track">
+          <div id="pitch-fill" class="slider-fill"></div>
+          <div id="pitch-indicator" class="slider-indicator"></div>
+        </div>
+        <div class="slider-value" id="pitch-value">100%</div>
+      </div>
+      
+      <!-- Right Slider - Volume Control -->
+      <div class="slider-container right">
+        <div class="slider-label">VOLUME</div>
+        <div class="slider-track">
+          <div id="volume-fill" class="slider-fill"></div>
+          <div id="volume-indicator" class="slider-indicator"></div>
+        </div>
+        <div class="slider-value" id="volume-value">70%</div>
+      </div>
     </div>
+    
+    <!-- Audio Controls -->
+    <div id="audio-controls">
+      <button id="play-btn" class="control-btn">🎤 Start Microphone</button>
+      <button id="mute-btn" class="control-btn mute-btn" disabled style="display:none;">🔇 MUTED</button>
+      <button id="stop-btn" class="control-btn" disabled>⏹ Stop</button>
+      <div id="calibration-prompt" class="calibration-prompt" style="display:none;">
+        <div class="calibration-text">🎤 Hum any comfortable pitch...</div>
+        <div class="calibration-progress">
+          <div id="calibration-bar" class="calibration-bar"></div>
+        </div>
+      </div>
+      <div class="audio-info">
+        <div class="info-line">
+          <span>🎵 Pitch: <strong id="pitch-hz">+0.0 semitones</strong></span>
+        </div>
+        <div class="info-line">
+          <span>🔊 Volume: <strong id="volume-db">-18.0 dB</strong></span>
+        </div>
+      </div>
+    </div>
+    
     <div id="info-panel">
       <div id="hand-info">
         <div class="info-item">
@@ -23,9 +65,14 @@
           <div class="no-hands">Initializing...</div>
         </div>
       </div>
-      <div id="features-info">
-        <span class="label">Feature Vector:</span>
-        <span id="feature-dim">84 dimensions (21 landmarks × 2 coords × 2 hands)</span>
+      <div id="instructions">
+        <div class="instruction-item">
+          <span class="left-indicator">●</span> Left hand controls PITCH
+        </div>
+        <div class="instruction-item">
+          <span class="right-indicator">●</span> Right hand controls VOLUME
+        </div>
+        <div class="instruction-note">Move your index finger up/down</div>
       </div>
     </div>
   </div>
@@ -36,7 +83,13 @@
   <script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils/drawing_utils.js" crossorigin="anonymous"></script>
   <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js" crossorigin="anonymous"></script>
   
-  <!-- App Script - Load after MediaPipe -->
+  <!-- Tone.js for audio processing -->
+  <script src="https://cdn.jsdelivr.net/npm/tone@14.8.49/build/Tone.min.js"></script>
+  
+  <!-- Pitchy for pitch detection -->
+  <script src="https://cdn.jsdelivr.net/npm/pitchy@4.0.5/dist/pitchy.min.js"></script>
+  
+  <!-- App Script - Load after MediaPipe, Tone.js, and Pitchy -->
   <script src="app.js"></script>
   
   <script>
